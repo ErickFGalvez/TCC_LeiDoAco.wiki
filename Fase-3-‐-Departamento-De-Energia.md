@@ -2,7 +2,7 @@
 
 ## Corredor
 
-### Corredor do Departamneto de Energia conta com diversos desafios.
+### Corredor do Departamento de Energia conta com diversos desafios.
 ![pixil-frame-0 (5)](https://github.com/user-attachments/assets/07b6f2fb-b9bb-4fdc-87da-3cdecbd4ba51)
 ![pixil-frame-0 (6)](https://github.com/user-attachments/assets/6672685b-ecff-4378-99d3-4429f28f51e3)
 
@@ -228,4 +228,230 @@ public class EnemyLamparina : MonoBehaviour
 
 
 ## Sala do Boss
+
+![pixil-frame-0 (8)](https://github.com/user-attachments/assets/7c8330be-132c-4bf4-a502-a6ad56b7a10b)
+
+### Boss do Departamento de Energia - Para Raio
+
+![pixil-gif-drawing (11)](https://github.com/user-attachments/assets/f1e7b0b1-3ed9-4132-99f0-fd1d7ced9b8e)
+![pixil-gif-drawing (12)](https://github.com/user-attachments/assets/5c5918dd-879e-4ee9-96a0-c775468b6516)
+![pixil-gif-drawing (10)](https://github.com/user-attachments/assets/82442856-3b43-4bef-a6af-68f38309d895)
+
+A Para Raio fica parada a fase toda mas as suas manoplas atacam o player de diversas forma, eles rodam em volta da Para Raio, Solta raios e seguem o player. a unica maneira de derrotar a Para Raio e esperar as manoplas pararem de se mexer e subir nelas para alcancar a mesma.
+
+Segue codigo Comentado
+
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class VidaDoInimigo2 : MonoBehaviour
+{
+    public float moveSpeed = 2f; // Velocidade de movimentação horizontal
+    public float moveDistance = 2f; // Distância máxima que o inimigo desce
+    public float followSpeed = 3f; // Velocidade de perseguição do player
+    public float followDuration = 5f; // Tempo em que o inimigo persegue o player
+    private Vector3 startPosition; // Posição inicial do inimigo
+    private bool isMoving = false; // Inicialmente não se move
+    private GameObject player; // Referência ao GameObject do player
+    private bool isMovingTowardsPlayer = false; // Flag para indicar se o inimigo está perseguindo o player
+    private Vector3 playerTargetPosition; // Armazena a posição do player quando o inimigo começa a persegui-lo
+    private EnemyController2 enemyController; // Referência ao script EnemyController2 para controlar o alcance de ataque
+
+    public GameObject objectToPull; // O GameObject a ser ativado/desativado
+    public bool triggerObjectPull = false; // Flag para determinar se o inimigo deve puxar o GameObject
+    public float timeBeforePull = 5f; // Tempo de espera antes de ativar o GameObject
+    public float pullDuration = 5f; // Tempo durante o qual o GameObject permanece ativo
+
+    private bool isPullingObject = false; // Flag para verificar se o inimigo está no processo de ativação do GameObject
+
+    private bool movingDown = true; // Flag para controlar a direção do movimento vertical
+    private float moveDownDuration = 2f; // Tempo que leva para descer
+    private float moveUpDuration = 2f; // Tempo que leva para subir
+    private float moveTimer = 0f; // Timer para controlar o tempo de movimento
+
+    private SpriteRenderer spriteRenderer; // Chama os sprites para o script
+    private int PuxarHash = Animator.StringToHash("Puxar"); // Vincula com a booleana de puxar do animator
+    private int AtaqueHash = Animator.StringToHash("Ataque"); // Vincula com a booleana de ataque do animator
+    private int PunhoHash = Animator.StringToHash("Punho");
+    private Animator animator; // Chama o animator para o script
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+    }
+
+    void Start()
+    {
+        startPosition = transform.position; // Armazena a posição inicial do inimigo
+        player = GameObject.FindGameObjectWithTag("playplay"); // Encontra o GameObject do player
+        enemyController = GetComponent<EnemyController2>(); // Obtém o script EnemyController2
+
+        StartCoroutine(DelayedStart()); // Inicia a coroutine que adiciona o atraso
+    }
+
+    private IEnumerator DelayedStart()
+    {
+        yield return new WaitForSeconds(15f); // Espera 30 segundos antes de iniciar o comportamento do inimigo
+
+        isMoving = true; // Agora o inimigo pode começar a se mover
+        StartCoroutine(StopAndResumeMovement()); // Inicia a coroutine que controla quando o inimigo para e retoma o movimento
+        StartCoroutine(MoveTowardsPlayerAtIntervals()); // Inicia a coroutine que faz o inimigo perseguir o player em intervalos
+    }
+
+    void Update()
+    {
+        if (isMoving && !isMovingTowardsPlayer && !isPullingObject)
+        {
+            MoveHorizontallyAndVertical(); // Movimento horizontal e vertical
+        }
+        else if (isMovingTowardsPlayer && !isPullingObject)
+        {
+            MoveTowardsPlayer(); // Movimento em direção ao player
+        }
+
+        PreventOverlapWithOtherEnemies(); // Previne sobreposição com outros inimigos
+    }
+
+    void MoveHorizontallyAndVertical()
+    {
+        float newX = startPosition.x + Mathf.Sin(Time.time * moveSpeed) * moveDistance; // Movimento horizontal
+        transform.position = new Vector3(newX, transform.position.y, transform.position.z);
+
+        moveTimer += Time.deltaTime; // Atualiza o timer
+
+        if (movingDown)
+        {
+            float newY = Mathf.Lerp(startPosition.y, startPosition.y - moveDistance, moveTimer / moveDownDuration);
+            transform.position = new Vector3(transform.position.x, newY, transform.position.z);
+
+            if (moveTimer >= moveDownDuration)
+            {
+                movingDown = false; // Muda a direção para subir
+                moveTimer = 0f; // Reseta o timer
+            }
+        }
+        else
+        {
+            float newY = Mathf.Lerp(startPosition.y - moveDistance, startPosition.y, moveTimer / moveUpDuration);
+            transform.position = new Vector3(transform.position.x, newY, transform.position.z);
+
+            if (moveTimer >= moveUpDuration)
+            {
+                movingDown = true; // Muda a direção para descer
+                moveTimer = 0f; // Reseta o timer
+            }
+        }
+    }
+
+    void MoveTowardsPlayer()
+    {
+        Vector3 direction = (playerTargetPosition - transform.position).normalized;
+        transform.position += direction * followSpeed * Time.deltaTime;
+
+        if (Vector3.Distance(transform.position, playerTargetPosition) < 0.1f)
+        {
+            isMovingTowardsPlayer = false; // Para a perseguição
+        }
+    }
+
+    IEnumerator StopAndResumeMovement()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(30f); // Espera 30 segundos antes de parar o movimento
+
+            isMoving = false; // Para o movimento do inimigo
+            transform.position = new Vector3(transform.position.x, startPosition.y - moveDistance, transform.position.z); // Define a posição máxima
+
+            if (enemyController != null)
+            {
+                enemyController.attackRange = 0; // Desativa o alcance de ataque
+                animator.SetBool(PunhoHash, true);
+            }
+
+            if (triggerObjectPull && objectToPull != null && !objectToPull.activeInHierarchy)
+            {
+                StartCoroutine(HandlePullObject()); // Inicia a coroutine para puxar o objeto
+            }
+
+            yield return new WaitForSeconds(10f); // O inimigo fica parado por 10 segundos
+
+            if (enemyController != null)
+            {
+                enemyController.attackRange = enemyController.originalAttackRange; // Restaura o alcance de ataque original
+            }
+
+            transform.position = startPosition; // Retorna à posição inicial
+
+            yield return new WaitForSeconds(1f); // Espera 1 segundo antes de continuar o movimento
+
+            isMoving = true; // Retoma o movimento do inimigo
+            animator.SetBool(PunhoHash, false);
+        }
+    }
+
+    IEnumerator MoveTowardsPlayerAtIntervals()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(30f); // Espera 30 segundos antes de se mover em direção ao player
+
+            if (player != null && !isPullingObject) // Se o player existir e o inimigo não estiver puxando o objeto
+            {
+                playerTargetPosition = player.transform.position; // Armazena a posição do player
+                isMovingTowardsPlayer = true; // Começa a persegui-lo
+
+                yield return new WaitForSeconds(followDuration); // Persegue o player por um tempo definido
+                isMovingTowardsPlayer = false; // Para a perseguição
+            }
+
+            yield return new WaitForSeconds(1f); // Espera 1 segundo antes de continuar
+        }
+    }
+
+    IEnumerator HandlePullObject()
+    {
+        isPullingObject = true; // Flag que indica que o inimigo está puxando o GameObject
+        isMoving = false; // O inimigo fica estático enquanto puxa o objeto
+
+        yield return new WaitForSeconds(timeBeforePull); // Espera um tempo antes de ativar o objeto
+
+        objectToPull.SetActive(true); // Ativa o GameObject
+        animator.SetBool(AtaqueHash, true);
+
+        // Fixar a posição X do inimigo ao ativar o objeto
+        float fixedXPosition = transform.position.x; // Guarda a posição X atual
+        transform.position = new Vector3(fixedXPosition, transform.position.y, transform.position.z); // Fixar a posição X
+
+        yield return new WaitForSeconds(pullDuration); // Espera pelo tempo que o objeto deve ficar ativo
+
+        objectToPull.SetActive(false); // Desativa o GameObject
+        isPullingObject = false; // O processo de puxar o objeto terminou
+        isMoving = true; // O inimigo retoma o movimento
+        animator.SetBool(AtaqueHash, false);
+    }
+
+    void PreventOverlapWithOtherEnemies()
+    {
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, 1.5f); // Raio de 1.5 ao redor do inimigo
+
+        foreach (Collider2D collider in colliders)
+        {
+            if (collider.CompareTag("Inimigo") && collider != GetComponent<Collider2D>())
+            {
+                float distance = Vector2.Distance(transform.position, collider.transform.position);
+                if (distance < 1f) // Define a distância mínima aceitável
+                {
+                    Vector2 direction = (transform.position - collider.transform.position).normalized;
+                    transform.position += (Vector3)direction * (1f - distance); // Move o inimigo para longe do outro inimigo
+                }
+            }
+        }
+    }
+}
+
+
 
