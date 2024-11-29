@@ -18,5 +18,6 @@
 ![pixil-frame-0 (1)](https://github.com/user-attachments/assets/856601f9-3caf-40ea-b0db-c0eb32efe0de)
 
 ## Búfalo Bill
+- O Búfalo Bill é um Boss onde sua mecânica e baseada em que ele correra e dará "chifradas" no player quando usa seu dash (Ataque).
 
 ![pixil-gif-drawing (1)](https://github.com/user-attachments/assets/c1e0a46e-4188-441f-855c-418ea6b18f10)
