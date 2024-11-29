@@ -14,6 +14,7 @@ Sao gameobjects que quando player collide ele morre reiniciando a fase
 
 Segue Script comentado
 
+```
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -51,7 +52,7 @@ public class KillPlayerOnContact : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
-
+```
 
 Como destruir o feixe de raio?
 tem uma alavanca proximo ao raio que ao aperta F ele destruido.
@@ -65,6 +66,7 @@ tem uma alavanca proximo ao raio que ao aperta F ele destruido.
 As Lampadinhas sao os Inimigos do corredor do departamento de energia, ficando estaticas ate o player se aproximar oque acaba por ativar ela fazendo ela seguir o player e quando ela morrer ativa sua segunda forma que para atacar o player.
 Segue Script Comentado
 
+```
 using UnityEngine;
 
 public class EnemyLamparina : MonoBehaviour
@@ -221,6 +223,7 @@ public class EnemyLamparina : MonoBehaviour
         currentMoveSpeed = newSpeed; // Permitir que a velocidade seja alterada dinamicamente
     }
 }
+```
 
 ![pixil-gif-drawing (9)](https://github.com/user-attachments/assets/0e60d3f7-240e-49aa-9081-cb6686a44163)
 ![pixil-gif-drawing (8)](https://github.com/user-attachments/assets/2ce191e2-fb62-4941-a72e-1b6ebfb4953a)
@@ -241,6 +244,7 @@ A Para Raio fica parada a fase toda mas as suas manoplas atacam o player de dive
 
 Segue codigo Comentado
 
+```
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -452,6 +456,6 @@ public class VidaDoInimigo2 : MonoBehaviour
         }
     }
 }
-
+```
 
 
