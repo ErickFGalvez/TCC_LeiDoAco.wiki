@@ -7,6 +7,8 @@ O corredor tem 3 Segurancas que atiram no player sempre que ele se aproxima.
 
 ![pixil-gif-drawing (13)](https://github.com/user-attachments/assets/e0124f34-d4c8-401d-9178-8a0cf07b5d0c)
 
+### Segurancas
+
 O script olha a bala e o script que define o ataque dos segurancas. Segue Script Comentado
 
 ```
@@ -181,4 +183,11 @@ public class VidaDoInimigo : MonoBehaviour
 }
 ```
 
-Sala Do Boss
+## Sala Do Boss
+
+### Bosses Do Departamento De Seguranca - Joao E Simao
+
+![pixil-gif-drawing (14)](https://github.com/user-attachments/assets/fce1f028-5aba-4a94-85dc-48d3d295fb4d)
+
+![pixil-gif-drawing (15)](https://github.com/user-attachments/assets/c0f9f649-622b-4b70-86a4-dc29ccf27c72)
+
