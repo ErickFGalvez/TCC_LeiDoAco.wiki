@@ -1,4 +1,6 @@
-## Menu 
+# Menu 
+
+## Código de Configurações de Volume e Brilho
 
 ```
 using UnityEngine;
@@ -58,7 +60,7 @@ public class Configuracoes : MonoBehaviour
 }
 ```
 
-### Configurações de Volume e Brilho
+### Explicação
 
 Este script é utilizado para gerenciar as configurações de volume e brilho do jogo. Ele permite ajustar esses parâmetros através de sliders na interface do usuário e salva as preferências do jogador para que sejam carregadas automaticamente nas próximas sessões.
 
@@ -182,4 +184,70 @@ public class MenuPrincipalManager : MonoBehaviour
 ```
 ### Explicação 
 
-## Video do menu em funcionamento 
+Este script gerencia as funcionalidades do menu principal do jogo, permitindo ao jogador navegar entre as opções, iniciar o jogo, visualizar os créditos e sair do jogo.
+
+---
+
+#### Funcionalidades
+
+1. Navegação entre Telas:
+
+Alterna entre o menu inicial, opções e créditos ativando e desativando os respectivos painéis.
+
+2. Iniciar o Jogo:
+
+Carrega a cena principal do jogo (fase1) quando o jogador escolhe "Jogar".
+
+3. Sair do Jogo:
+
+Sai do jogo e exibe uma mensagem de depuração durante o desenvolvimento.
+
+---
+
+#### Estrutura do Script
+
+Propriedades Privadas (Serialized)
+
+UI Panels:
+
+painelMenuInicial: Painel principal do menu inicial.
+
+painelOpcoes: Painel para configurações ou opções do jogo.
+
+painelCreditos: Painel exibindo os créditos do jogo.
+
+---
+
+#### Métodos Públicos
+
+1. Jogar():
+
+Carrega a cena chamada fase1.
+
+Use o nome exato da cena que será carregada no método SceneManager.LoadScene.
+
+2. AbrirOpcoes():
+
+Oculta o painel inicial e exibe o painel de opções.
+
+3. FecharOpcoes():
+
+Oculta o painel de opções e exibe o painel inicial.
+
+4. AbrirCreditos():
+
+Oculta o painel inicial e exibe o painel de créditos.
+
+5. FecharCreditos():
+
+Oculta o painel de créditos e exibe o painel inicial.
+
+6. SairJogo():
+
+Sai do jogo usando Application.Quit().
+
+Durante o desenvolvimento no editor, exibe uma mensagem no console com Debug.Log.
+
+---
+
+## Imagens Menu 
