@@ -78,6 +78,7 @@ Simula o ajuste de brilho alterando a opacidade de uma camada (CanvasGroup).
 
 Também salva o nível de brilho em PlayerPrefs.
 
+---
 
 #### Persistência de Configurações:
 
