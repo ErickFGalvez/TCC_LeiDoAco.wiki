@@ -21,7 +21,7 @@
 ![pixil-gif-drawing (1)](https://github.com/user-attachments/assets/c1e0a46e-4188-441f-855c-418ea6b18f10)
 
 
-#Scripts
+# Scripts
 
 ## Script da Escada
 - Esse script funciona quando o player apertar a Tecla F ele ira teleportar para o Game Object que variando da posição do player ira subir ou descer. 
@@ -263,5 +263,46 @@
                         Debug.Log("Jogador atingido com " + damage + " de dano!");
                     }
                 }
+
+## Script da Vida do Boss
+
+- Este script serve para ter um controle de vida no Boss fazendo que eles tenham uma vida máxima juntamente com um controle visual através da barra de vida .
+
+              using System.Collections;
+            using System.Collections.Generic;
+            using UnityEngine;
+            using UnityEngine.UI;  // Necessário para usar o Slider
+
+            public class VidaDoBoss : MonoBehaviour
+            {
+                public int maxHealth = 100;
+                public int currentHealth;
+                public Slider healthSlider;  // Slider que representa a barra de vida
+
+                void Start()
+                {
+                    currentHealth = maxHealth;  // Define a saúde inicial como a máxima
+                    healthSlider.maxValue = maxHealth;  // Define o valor máximo do slider como a saúde máxima
+                    healthSlider.value = currentHealth; // Inicia o slider com a saúde total
+                }
+
+                public void TakeDamage(int damage)
+                {
+                    currentHealth -= damage;
+                    healthSlider.value = currentHealth; // Atualiza o valor do slider para a saúde atual
+
+                    if (currentHealth <= 0)
+                    {
+                        Die();
+                    }
+                }
+
+                void Die()
+                {
+                    Destroy(gameObject);  // Destroi o inimigo
+                }
+            }
+
+
             }
         }
