@@ -112,8 +112,8 @@
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, attackRange);
+            }
         }
-    }
 
 ## Vida do Mercenarios
 - Este script serve para ter um controle de vida nos inimigos fazendo que eles tenham uma vida maxima.
@@ -277,7 +277,7 @@
                 Debug.LogWarning("Nenhuma cena foi definida para ser carregada.");
             }
         }
-    }
+        }
 
 ## Script de Movimentação 
 - O Script já comentado funciona tem referencia um game Object para saber se ele esta pisando em algo e a layer chão para saber se ele esta pisando no chão justamente com as animações que funcionam com animaitor's booleanos controlados pelo script.
