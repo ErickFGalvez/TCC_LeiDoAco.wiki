@@ -5,7 +5,7 @@
 
 ## Agro Interior
 
-- Será uma fase que o player terá que lutar contra alguns mercenários para ir para a sala do Boss.
+- Será uma fase que o player terá que lutar contra alguns mercenários onde alguns o player terá que subir a escada e depois ir para a sala do Boss.
 
 ![pixil-frame-0 (3)](https://github.com/user-attachments/assets/088b55d7-e017-401c-aa90-12c3b68b5b13)
 
