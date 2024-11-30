@@ -115,6 +115,40 @@
         }
     }
 
+## Vida do Mercenarios
+- Este script serve para ter um controle de vida nos inimigos fazendo que eles tenham uma vida maxima.
+
+        using System.Collections;
+        using System.Collections.Generic;
+        using UnityEngine;
+
+        public class VidaDoInimigo : MonoBehaviour
+        {
+            public int maxHealth = 100;
+            public int currentHealth;
+
+            void Start()
+            {
+                currentHealth = maxHealth;  // Define a sa�de inicial como a m�xima
+            }
+
+            public void TakeDamage(int damage)
+            {
+                currentHealth -= damage;
+
+                if (currentHealth <= 0)
+                {
+                    Die();
+                }
+            }
+
+            void Die()
+            {
+            
+                Destroy(gameObject);  // Destroi o inimigo
+            }
+        }
+
 
 
 ### Scripts do Barman 
