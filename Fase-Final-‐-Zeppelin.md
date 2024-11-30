@@ -2,7 +2,7 @@
 Sendo a ultima fase final, ironicamente ela e uma das menores fases. Além disso e a segunda fase em que e feito em duas partes só, sendo uma um "parkour" entre plataformas e depois somente a batalha contra o "Duque". As únicas entidades na parte do Chefão final fase são o protagonista e o "Duque", uma única caixa de munição no meio (Explicação na fase anterior) e só. Na primeira parte não há inimigos, sendo o único desafio as plataformas.<br>
 Ao se aproximar de Duque, um diálogo surge e depois de alguns textos ele se encerra, iniciando a batalha(quando o Chefão final e derrotado um ultimo diálogo aparece, e ao acabar o mesmo método para trocar de cena e ativado, mudando para os créditos).
 ### Zepelim
-Esta fase e simples, não há inimigos e o único objetivo e chegar ao outro lado. Se o o jogador cair nos espinhos ele morre e a Tela de morte aparece. Há uma caixa de munição numa das plataformas e ao chegar ao final, o método para trocar de cena e ativado baseado na colisão e o personagem e transferido para a próxima parte.
+Esta fase e simples, não há inimigos e o único objetivo e chegar ao outro lado. Se o o jogador cair nos espinhos ele morre e a Tela de morte aparece. Há uma caixa de munição numa das plataformas e ao chegar ao final, o método para trocar de cena e ativado baseado na colisão e o personagem e transferido para a próxima parte.<br>
 ![redcarpet](https://github.com/user-attachments/assets/cbdb4e95-9fa0-4ac0-8fa6-c04f7fab0dba)
 ### Red Carpet
 ![carpetboss](https://github.com/user-attachments/assets/e3e35949-4c7c-4642-b939-257cc99ead5e)
