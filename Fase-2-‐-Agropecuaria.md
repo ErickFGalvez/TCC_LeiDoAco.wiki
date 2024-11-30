@@ -306,3 +306,40 @@
 
             }
         }
+## Troca de Arma
+- Ao derrotar o Boss ele dropar a arma através deste código e depois de coletar com a tecla F ele te mandara para outra fase.
+
+                 using System.Collections;
+                 using System.Collections.Generic;
+                 using UnityEngine;
+                 using UnityEngine.UI;  // Necessário para usar o Slider
+
+            public class VidaDoBoss : MonoBehaviour
+            {
+                public int maxHealth = 100;
+                public int currentHealth;
+                public Slider healthSlider;  // Slider que representa a barra de vida
+
+                void Start()
+                {
+                    currentHealth = maxHealth;  // Define a saúde inicial como a máxima
+                    healthSlider.maxValue = maxHealth;  // Define o valor máximo do slider como a saúde máxima
+                    healthSlider.value = currentHealth; // Inicia o slider com a saúde total
+                }
+
+                public void TakeDamage(int damage)
+                {
+                    currentHealth -= damage;
+                    healthSlider.value = currentHealth; // Atualiza o valor do slider para a saúde atual
+
+                    if (currentHealth <= 0)
+                    {
+                        Die();
+                    }
+                }
+
+                void Die()
+                {
+                    Destroy(gameObject);  // Destroi o inimigo
+                }
+            }
